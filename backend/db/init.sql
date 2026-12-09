@@ -12,3 +12,10 @@ INSERT INTO devices VALUES
 ('DEV001', 'Laptop', '192.168.1.20', 'online', 'warning',
  ARRAY['Outdated software detected'], '2026-12-02T18:00:00Z')
 ON CONFLICT DO NOTHING;
+
+INSERT INTO devices VALUES
+('DEV002', 'Router',  '192.168.1.1',   'online',  'secure',        '{}', '2026-12-03T10:00:00Z'),
+('DEV003', 'Printer', '192.168.1.120', 'offline', 'not_monitored', '{}', NULL),
+('DEV004', 'Laptop',  NULL,            'unknown', 'not_monitored', '{}', NULL),
+('DEV005', 'Laptop',  '192.168.1.30',  'online',  'critical',      ARRAY['Suspicious login attempts','Open port 3389 detected'], '2026-12-03T11:30:00Z')
+ON CONFLICT DO NOTHING;
