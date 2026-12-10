@@ -1,0 +1,10 @@
+[
+  {
+    "source": "nmap",
+    "finding_type": "open_port",
+    "severity": "high",
+    "title": "Port 3389 (RDP) open",
+    "details": {"port": 3389, "protocol": "tcp", "service": "ms-wbt-server"},
+    "detected_at": "2026-12-09T22:24:50+00:00"
+  }
+]
