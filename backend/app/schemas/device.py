@@ -9,3 +9,12 @@ class DeviceResponse(BaseModel):
     security_status: str = "not_monitored"
     alerts: List[str] = []
     last_seen: Optional[str] = None
+
+
+class FindingResponse(BaseModel):
+    source: str
+    finding_type: str
+    severity: str
+    title: str
+    details: dict = {}
+    detected_at: Optional[str] = None
