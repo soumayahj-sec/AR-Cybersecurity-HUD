@@ -1,0 +1,11 @@
+
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/Build/
+/Builds/
+/UserSettings/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+*.apk
