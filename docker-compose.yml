@@ -2,9 +2,12 @@ services:
   db:
     image: postgres:16
     env_file: .env
+    restart: unless-stopped
+    networks:
+      - backend
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./backend/db:/docker-entrypoint-initdb.d
+      - ./backend/db:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
@@ -13,11 +16,20 @@ services:
   api:
     build: ./backend
     env_file: .env
+    restart: unless-stopped
     ports:
       - "8000:8000"
+    networks:
+      - backend
+      - frontend
     depends_on:
       db:
         condition: service_healthy
+
+networks:
+  backend:
+    internal: true
+  frontend:
 
 volumes:
   pgdata:
