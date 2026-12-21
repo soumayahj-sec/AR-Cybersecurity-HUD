@@ -42,16 +42,15 @@ public class DeviceHud : MonoBehaviour
         findings = GetComponent<FindingsPanel>();
         Style();
         searchButton.onClick.AddListener(Search);
-        idInput.onSubmit.AddListener(_ => Search());   // keyboard "OK" also searches
+        idInput.onSubmit.AddListener(_ => Search());
         deviceText.text = Paint("Ready", Cyan) + "\nEnter a device ID, e.g. DEV001";
     }
 
-    // Colors, sizes and positions are set here, so no manual work in the Inspector
     void Style()
     {
         var panel = (RectTransform)deviceText.transform.parent;
         var canvas = panel.GetComponentInParent<Canvas>();
-        float topInset = (Screen.height - Screen.safeArea.yMax) / canvas.scaleFactor; // phone camera notch
+        float topInset = (Screen.height - Screen.safeArea.yMax) / canvas.scaleFactor;
 
         panel.anchorMin = new Vector2(0, 1);
         panel.anchorMax = new Vector2(1, 1);
@@ -62,15 +61,17 @@ public class DeviceHud : MonoBehaviour
 
         Place((RectTransform)idInput.transform, new Vector2(-150, -40), new Vector2(620, 110));
         Place((RectTransform)searchButton.transform, new Vector2(330, -40), new Vector2(280, 110));
-        Place(deviceText.rectTransform, new Vector2(0, -190), new Vector2(940, 430));
+        Place(deviceText.rectTransform, new Vector2(0, -190), new Vector2(940, 400));
 
         if (findings != null && findings.findingsText != null)
         {
             var f = findings.findingsText;
-            Place(f.rectTransform, new Vector2(0, -640), new Vector2(940, 250));
-            f.fontSize = 30;
+            Place(f.rectTransform, new Vector2(0, -610), new Vector2(940, 280));
+            f.fontSize = 32;
             f.alignment = TextAlignmentOptions.TopLeft;
             f.color = Color.white;
+            f.raycastTarget = false;
+            f.richText = true;
             f.text = "";
         }
 
@@ -82,7 +83,6 @@ public class DeviceHud : MonoBehaviour
         deviceText.color = Color.white;
         deviceText.lineSpacing = 10;
 
-        // Copy the Search button to make a Hide / Show button at the bottom
         var toggle = Instantiate(searchButton, panel.parent);
         var rect = (RectTransform)toggle.transform;
         rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1, 0);
@@ -117,7 +117,6 @@ public class DeviceHud : MonoBehaviour
         return label;
     }
 
-    // Used by the marker scanner: fill the box and search
     public void SearchFor(string id)
     {
         idInput.text = id;
@@ -145,7 +144,7 @@ public class DeviceHud : MonoBehaviour
 
         using (var request = UnityWebRequest.Get(url))
         {
-            request.timeout = 8;
+            request.timeout = 15;
             yield return request.SendWebRequest();
 
             if (request.responseCode == 404)
@@ -160,6 +159,11 @@ public class DeviceHud : MonoBehaviour
         }
     }
 
+    static string Row(string label, string value)
+    {
+        return "<color=" + Grey + ">" + label + "</color><pos=30%>" + value + "\n";
+    }
+
     void Show(string json, string source)
     {
         DeviceInfo d;
@@ -167,18 +171,21 @@ public class DeviceHud : MonoBehaviour
         catch (ArgumentException) { deviceText.text = Paint("Invalid response from server.", Red); return; }
 
         string security = Value(d.security_status);
-        string alerts = d.alerts == null || d.alerts.Length == 0
-            ? Paint("none received", Grey)
-            : Paint("- " + string.Join("\n- ", d.alerts), Orange);
+        string badge = Paint("[" + security.ToUpperInvariant().Replace('_', ' ') + "]", Pick(security));
+        bool noAlerts = d.alerts == null || d.alerts.Length == 0;
 
-        deviceText.text =
+        string text =
             Paint(source, Grey) + "\n" +
-            "<size=60><b>" + Value(d.device_type) + "</b></size>  " + Value(d.device_id) + "\n" +
-            "<size=50><b>" + Paint("SECURITY: " + security.ToUpperInvariant(), Pick(security)) + "</b></size>\n" +
-            "Status: " + Paint(Value(d.status), Pick(d.status)) + "\n" +
-            "IP: " + Value(d.ip_address) + "\n" +
-            "Alerts:\n" + alerts + "\n" +
-            "Last seen: " + LastSeen(d.last_seen);
+            "<size=58><b>" + Value(d.device_type) + "</b></size>\n" +
+            "<size=38>" + Value(d.device_id) + "</size>   <size=42><b>" + badge + "</b></size>\n\n" +
+            Row("Status", Paint(Value(d.status), Pick(d.status))) +
+            Row("IP", Value(d.ip_address)) +
+            Row("Last seen", LastSeen(d.last_seen)) +
+            Row("Alerts", noAlerts ? Paint("none", Grey) : Paint(d.alerts.Length + " active", Orange));
+
+        if (!noAlerts) text += Paint("   - " + string.Join("\n   - ", d.alerts), Orange);
+
+        deviceText.text = text;
     }
 
     static string Pick(string value)
