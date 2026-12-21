@@ -4,8 +4,8 @@ import json
 
 xml_file = "nmap/windows_vm.xml"
 
-# Temporary ID for testing only — not a registered device ID.
-findings = parse_nmap_xml(xml_file, device_id="DEV006")
+# Windows VM registered in the backend as DEV001.
+findings = parse_nmap_xml(xml_file, device_id="DEV001")
 
 print("=== NMAP FINDINGS ===")
 print(json.dumps(findings, indent=4))
