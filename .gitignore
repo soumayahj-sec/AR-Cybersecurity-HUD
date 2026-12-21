@@ -136,3 +136,13 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# YOLO model weights
+recognition-security/*.pt
+
+
+# Python
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
