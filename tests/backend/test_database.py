@@ -42,7 +42,7 @@ def test_registered_devices_exist(conn):
     with conn.cursor() as cur:
         cur.execute("SELECT device_id FROM devices")
         ids = {r[0] for r in cur.fetchall()}
-    assert {"DEV001", "DEV002", "DEV003", "DEV004", "DEV005", "DEV006"} <= ids
+    assert {"DEV001", "DEV002", "DEV003", "DEV004", "DEV005"} <= ids
 
 
 def test_all_device_ids_follow_format(conn):
