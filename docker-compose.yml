@@ -26,6 +26,17 @@ services:
       db:
         condition: service_healthy
 
+  security:
+    build: ./recognition-security
+    profiles: ["tools"]
+    environment:
+      API_URL: http://api:8000
+      API_KEY: ${API_KEY}
+    networks:
+      - backend
+    depends_on:
+      - api
+
   tests:
     build: ./tests
     profiles: ["test"]
@@ -33,10 +44,13 @@ services:
     environment:
       API_URL: http://api:8000
       DB_HOST: db
+      PYTHONPATH: /backend:/recognition-security
     networks:
       - backend
     volumes:
       - ./tests:/tests:ro
+      - ./backend:/backend:ro
+      - ./recognition-security:/recognition-security:ro
     depends_on:
       api:
         condition: service_started
