@@ -1872,8 +1872,8 @@ MonoBehaviour:
   idInput: {fileID: 1416999150}
   searchButton: {fileID: 1258467818}
   deviceText: {fileID: 723349996}
-  useSampleData: 1
-  serverUrl: http://localhost:8000
+  useSampleData: 0
+  serverUrl: http://192.168.3.172:8000
 --- !u!224 &2036141126
 RectTransform:
   m_ObjectHideFlags: 0
