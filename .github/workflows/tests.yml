@@ -1,0 +1,34 @@
+name: tests
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create .env with throwaway test values
+        run: |
+          cp backend/.env.example .env
+          sed -i 's/POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=ci_test_password/' .env
+
+      - name: Start database and API
+        run: docker compose up -d --build
+
+      - name: Wait for the API
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:8000/health && exit 0
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+
+      - name: Run all tests
+        run: docker compose --profile test run --rm tests
+
+      - name: Stop
+        if: always()
+        run: docker compose down -v
