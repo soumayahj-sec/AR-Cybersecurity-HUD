@@ -1969,6 +1969,7 @@ GameObject:
   - component: {fileID: 2036141126}
   - component: {fileID: 2036141125}
   - component: {fileID: 2036141128}
+  - component: {fileID: 2036141129}
   m_Layer: 0
   m_Name: HUDController
   m_TagString: Untagged
@@ -2026,6 +2027,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FindingsPanel
   findingsText: {fileID: 454007741}
   maxShown: 20
+--- !u!114 &2036141129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2036141124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23342c728187bfd47882ecd07ad48b80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ServerMarkerScanner
+  recognizeUrl: http://192.168.3.xx:8001
+  interval: 1
+  width: 640
+  repeatDelay: 4
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
