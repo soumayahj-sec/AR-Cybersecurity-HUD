@@ -25,8 +25,8 @@ public class DeviceHud : MonoBehaviour
     public TMP_Text deviceText;
 
     [Header("Backend")]
-    public bool useSampleData = true;
-    public string serverUrl = "http://localhost:8000";
+    public bool useSampleData = false;
+    public string serverUrl = "http://172.26.193.223:8000";
 
     FindingsPanel findings;
 

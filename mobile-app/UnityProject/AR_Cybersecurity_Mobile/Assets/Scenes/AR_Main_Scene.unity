@@ -1970,6 +1970,7 @@ GameObject:
   - component: {fileID: 2036141125}
   - component: {fileID: 2036141128}
   - component: {fileID: 2036141129}
+  - component: {fileID: 2036141130}
   m_Layer: 0
   m_Name: HUDController
   m_TagString: Untagged
@@ -1993,7 +1994,7 @@ MonoBehaviour:
   searchButton: {fileID: 1258467818}
   deviceText: {fileID: 723349996}
   useSampleData: 0
-  serverUrl: http://192.168.3.172:8000
+  serverUrl: http://172.26.193.223:8000
 --- !u!224 &2036141126
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2039,9 +2040,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23342c728187bfd47882ecd07ad48b80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ServerMarkerScanner
-  recognizeUrl: http://192.168.3.xx:8001
+  recognizeUrl: http:// 172.26.193.7:8001
   interval: 1
   width: 640
+  jpegQuality: 80
+  repeatDelay: 4
+--- !u!114 &2036141130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2036141124}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 026c6e9bf4756e2478b4b7409945f2a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QrScanner
+  scanInterval: 0.4
   repeatDelay: 4
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
