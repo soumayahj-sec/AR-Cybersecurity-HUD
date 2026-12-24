@@ -8,15 +8,15 @@ asks the backend for the device data and the security findings, and shows them a
 ```
  PHONE (Unity app, mobile-app/)
    |
-   |  (1) photo every second          POST  http://<SOUMAYA_PC_IP>:8001/api/recognize
-   |------------------------------->  SOUMAYA'S PC
+   |  (1) photo every second          POST  http://<RECOGNITION_SERVER_IP>:8001/api/recognize
+   |------------------------------->  RECOGNITION SERVER
    |                                  recognition-security/recognition/recognize_api.py
    |                                  -> uses Asma's aruco_tracker.py (DICT_4X4_50)
    |  <-------------------------------  {"found": true, "device_id": "DEV001"}
    |
-   |  (2) device data                 GET   http://<HIBA_PC_IP>:8000/api/devices/DEV001
-   |  (3) security findings           GET   http://<HIBA_PC_IP>:8000/api/devices/DEV001/findings
-   |------------------------------->  HIBA'S PC  (FastAPI + PostgreSQL, Docker)
+   |  (2) device data                 GET   http://<BACKEND_SERVER_IP>:8000/api/devices/DEV001
+   |  (3) security findings           GET   http://<BACKEND_SERVER_IP>:8000/api/devices/DEV001/findings
+   |------------------------------->  BACKEND SERVER  (FastAPI + PostgreSQL, Docker)
    |                                  backend/app/main.py, api/devices.py, api/findings.py
    |  <-------------------------------  JSON
    |
@@ -52,7 +52,7 @@ in `recognition-security/images/` and show them full screen on a PC for the test
 
 | Field | Component | Value | Meaning |
 |---|---|---|---|
-| Server Url | Device Hud | `http://<HIBA_PC_IP>:8000` | Hiba's backend (device data and findings) |
+| Server Url | Device Hud | `http://<BACKEND_SERVER_IP>>:8000` | Hiba's backend (device data and findings) |
 | Recognize Url | Server Marker Scanner | `http://<SOUMAYA_PC_IP>:8001` | Soumaya's recognition API |
 | Test Image Path | Server Marker Scanner | EMPTY for the phone | Only for testing in the Unity Editor |
 | Use Sample Data | Device Hud | UNTICKED | Ticked = offline demo data |
