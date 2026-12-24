@@ -52,8 +52,8 @@ in `recognition-security/images/` and show them full screen on a PC for the test
 
 | Field | Component | Value | Meaning |
 |---|---|---|---|
-| Server Url | Device Hud | `http://<BACKEND_SERVER_IP>>:8000` | Hiba's backend (device data and findings) |
-| Recognize Url | Server Marker Scanner | `http://<SOUMAYA_PC_IP>:8001` | Soumaya's recognition API |
+| Server Url | Device Hud | `http://<BACKEND_SERVER_IP>:8000` | Hiba's backend (device data and findings) |
+| Recognize Url | Server Marker Scanner | `http://<RECOGNITION_SERVER_IP>:8001` | Soumaya's recognition API |
 | Test Image Path | Server Marker Scanner | EMPTY for the phone | Only for testing in the Unity Editor |
 | Use Sample Data | Device Hud | UNTICKED | Ticked = offline demo data |
 
@@ -63,7 +63,7 @@ After changing an address, rebuild the APK (about 7 minutes).
 ## 4. Before ANY demo (in this order)
 
 1. Everyone connects to the same Wi-Fi.
-2. Hiba starts the backend. Check in a browser: `http://<HIBA_PC_IP>:8000/api/devices/DEV001` shows JSON.
+2. Hiba starts the backend. Check in a browser: `http://<BACKEND_SERVER_IP>:8000/api/devices/DEV001` shows JSON.
 3. Soumaya starts the recognition API (leave the terminal open):
    ```
    cd recognition-security/recognition
@@ -73,8 +73,8 @@ After changing an address, rebuild the APK (about 7 minutes).
    Check: `http://localhost:8001/docs` opens, and uploading `marker_1.png` returns `DEV001`.
 4. Find the PC address with `ipconfig` (IPv4 under Wi-Fi) and compare it with Recognize Url in Unity.
 5. On the PHONE browser, open both addresses. If both load, the network is fine:
-   - `http://<HIBA_PC_IP>:8000/api/devices/DEV001`
-   - `http://<SOUMAYA_PC_IP>:8001/docs`
+   - `http://<BACKEND_SERVER_IP>:8000/api/devices/DEV001`
+   - `http://<RECOGNITION_SERVER_IP>:8001/docs`
 6. Show `marker_1.png` full screen on the PC, point the phone at it.
 
 ## 5. Phone checklist (Samsung Galaxy)
